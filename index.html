@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpiderMan</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    
+    <div id="wrapper">
+  <div id="spiderman">
+    <div class="head">
+      <div class="eye-left"></div>
+      <div class="eye-right"></div>
+    </div>
+    <div class="body">
+      <div class="spider"></div>
+      <div class="arm-left"></div>
+      <div class="arm-right"></div>
+    </div>
+    <div class="legs">
+      <div class="boot-left"></div>
+      <div class="boot-right"></div>
+    </div>
+  </div>
+</div>
+
+
+<h3 style="color:brown; font-weight: normal;";>Hey Beauty, i had written a song &#9834; for you - </h3>
+<br>
+
+
+<!-- Newly added -->
+<button id="playBtn">
+ 🦋
+</button>
+
+
+<!-- past one -->
+<!-- <button onclick="document.getElementById('song').play()">
+  Play our song 🎵
+</button> -->
+
+
+
+<!-- Newly added -->
+<audio id="song">
+  <source src="Justuju.mp3" type="audio/mpeg">
+</audio>
+
+<!-- paste one -->
+    <!-- <audio src="Justuju.mp3" controls></audio> -->
+
+<br>
+<br>
+
+  <p style="color: brown; font-size: 24px; font-style: italic;">Now, can we go on a date &#9829; ?</p>
+  <br>
+
+  <button id="press"> <a href="yes.jpg"> Yes  </a> </button> 
+  <button id="press"> <a href="please.mp4"> No </a> </button>
+
+   
+   <br>
+   <br>
+   <br>
+   <h2 style="font-style: italic;">
+    Hey listen...🐱
+
+   </h2>
+    <br>
+    <p style="color: brown; font-size: 24px; font-style: italic; padding-left:100px; padding-right:100px;">I am not a Spider-Man,
+      but I will always be there to protect you from all the evils of this world.
+      I will always be there to catch you when you fall .I can be your Peter &
+    You can be my Gwen &#9829; - this combo meant to be together&#9829; (Even if it’s just for a few months…)
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    Caught you smiling...&#9829;
+    <br>
+    <br>
+
+    </p>
+
+
+
+<!-- Newly added -->
+    <div id="rain"></div>
+
+
+    <script>
+
+  // password permission effect (safe)
+// document.body.style.display = "none";
+
+// const pass = prompt("💖 What’s the secret word?");
+
+// if (pass === "p") {
+//   document.body.style.display = "block";
+// } else {
+//   document.body.style.display = "block";
+//   document.body.innerHTML = "<h2 style='text-align:center;margin-top:40vh;'>Not for you 💔</h2>";
+// }
+
+// ------------------------------------------------------------------------------
+// password permission effect
+document.body.style.display = "none";
+
+const pass = prompt("💖 What’s the secret word?");
+
+if (pass === "pedri") {
+  document.body.style.display = "block";
+} else {
+  document.body.style.display = "block";
+
+  // replace page content
+  document.body.innerHTML = `
+    <h2 style="text-align:center;margin-top:40vh;">Not for you 💔</h2>
+  `
+
+  // play wrong-password audio
+  const wrongSound = new Audio("faah.mp3");
+wrongSound.volume = 0.8;
+wrongSound.play();
+
+}
+
+
+
+//song .rain
+const rain = document.getElementById("rain");
+const audio = document.getElementById("song");
+
+function createRain() {
+  rain.innerHTML = "";
+  for (let i = 0; i < 120; i++) {
+    const drop = document.createElement("div");
+    drop.className = "drop";
+    drop.style.left = Math.random() * window.innerWidth + "px";
+    drop.style.animationDuration = 0.5 + Math.random() * 0.7 + "s";
+    drop.style.animationDelay = Math.random() * 2 + "s";
+    rain.appendChild(drop);
+  }
+}
+
+audio.addEventListener("play", () => {
+  createRain();
+  document.body.classList.add("song-playing");
+});
+
+audio.addEventListener("pause", () => {
+  document.body.classList.remove("song-playing");
+});
+
+audio.addEventListener("ended", () => {
+  document.body.classList.remove("song-playing");
+});
+
+
+
+//pause option
+// play / pause toggle
+// -----------------------------
+// const btn = document.getElementById("playBtn");
+// btn.addEventListener("click", () => {
+//   if (audio.paused) {
+//     audio.play();
+//     btn.textContent = "Pause ⏸️";
+//   } else {
+//     audio.pause();
+//     btn.textContent = "Play our song 🎵";
+//   }
+// });
+
+// // reset button when song ends
+// audio.addEventListener("ended", () => {
+//   btn.textContent = "Play our song 🎵";
+// });
+
+
+//newly added
+// --------------
+
+const btn = document.getElementById("playBtn");
+btn.addEventListener("click", () => {
+  if (audio.paused) {
+    audio.currentTime = 0;   // 👈 restart from beginning
+    audio.play();
+    btn.textContent = "☔";
+  } else {
+    audio.pause();
+    btn.textContent = "🦋";
+  }
+});
+
+
+</script>
+
+
+
+</body>
+</html>
+
+<!-- #fcdc58; -->
+ 
